@@ -1,0 +1,35 @@
+{
+  "name": "bwc-it-ticket-tools",
+  "productName": "BWC IT Ticket Tools",
+  "version": "1.0.0",
+  "description": "BWC IT Ticket Tools - Windows app",
+  "author": "BWC IT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.bwc.ittickettool",
+    "productName": "BWC IT Ticket Tools",
+    "files": ["main.js", "offline.html", "icon.png", "package.json"],
+    "directories": { "output": "dist" },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "BWC IT Ticket Tools",
+      "artifactName": "BWC-IT-Ticket-Tool-Setup.exe"
+    }
+  }
+}
