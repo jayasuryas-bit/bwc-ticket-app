@@ -1,0 +1,30 @@
+name: Build Windows app
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install
+        run: npm install
+      - name: Build installer
+        run: npm run build
+      - name: Publish to the "windows-app" release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view windows-app >/dev/null 2>&1; then
+            gh release upload windows-app dist/BWC-IT-Ticket-Tool-Setup.exe --clobber
+          else
+            gh release create windows-app dist/BWC-IT-Ticket-Tool-Setup.exe --title "BWC Windows app" --notes "Windows installer for BWC IT Ticket Tools" --latest=false
+          fi
