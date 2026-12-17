@@ -51,6 +51,19 @@ if (!gotLock) {
       if (isMain && code !== -3) win.loadFile(path.join(__dirname, 'offline.html'));
     });
 
+    // Hidden shortcut: Ctrl+Shift+R (also Ctrl+R / F5) = full refresh. Works online AND on the offline page.
+    // It clears the app's cached website files and loads the latest version + fresh cloud data.
+    // Sign-in, Quick PIN and saved settings are NOT removed.
+    win.webContents.on('before-input-event', (event, input) => {
+      if (input.type !== 'keyDown') return;
+      const k = String(input.key || '').toLowerCase();
+      if ((input.control && k === 'r') || k === 'f5') {
+        event.preventDefault();
+        const ses = win.webContents.session;
+        ses.clearCache().catch(() => {}).finally(() => { if (win) win.loadURL(SITE); });
+      }
+    });
+
     // Excel downloads: ask where to save (Electron default) and open the folder afterwards.
     win.webContents.session.on('will-download', (ev, item) => {
       item.once('done', (e, state) => {
